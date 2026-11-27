@@ -1,7 +1,31 @@
-import { bookings, payments, stats, turfs, users } from "@/lib/dummy-data"
+"use server"
 
-export const getAdminStats = async () => stats
-export const getAllUsers = async (_query = "") => users
-export const getAllTurfs = async (_query = "") => turfs
-export const getAllBookings = async () => bookings
-export const getAllPayments = async () => payments
+import { authFetch } from "@/lib/core/server"
+import type { AdminStats, Booking, Payment, Turf, User } from "@/lib/types"
+
+const BASE_URL = process.env.API_URL || "http://localhost:5000"
+
+export const getAdminStats = async (): Promise<AdminStats> => {
+    const res = await authFetch(`${BASE_URL}/admin/stats`)
+    return res.json()
+}
+
+export const getAllUsers = async (query = ""): Promise<User[]> => {
+    const res = await authFetch(`${BASE_URL}/admin/users?${query}`)
+    return res.json()
+}
+
+export const getAllTurfs = async (query = ""): Promise<Turf[]> => {
+    const res = await authFetch(`${BASE_URL}/admin/turfs?${query}`)
+    return res.json()
+}
+
+export const getAllBookings = async (): Promise<Booking[]> => {
+    const res = await authFetch(`${BASE_URL}/admin/bookings`)
+    return res.json()
+}
+
+export const getAllPayments = async (): Promise<Payment[]> => {
+    const res = await authFetch(`${BASE_URL}/admin/payments`)
+    return res.json()
+}
