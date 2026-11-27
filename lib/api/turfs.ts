@@ -1,5 +1,6 @@
-// Public turf data এখন API থেকে; owner-এর অংশ Step 3-এ
-import { turfs } from "@/lib/dummy-data"
+"use server"
+
+import { authFetch } from "@/lib/core/server"
 import type { Turf, TurfList } from "@/lib/types"
 import { notFound } from "next/navigation"
 
@@ -16,5 +17,13 @@ export const getTurf = async (id: string): Promise<Turf> => {
     return res.json()
 }
 
-export const getMyTurfs = async () => turfs
-export const getMyTurf = async (_id: string) => turfs[0]
+export const getMyTurfs = async (): Promise<Turf[]> => {
+    const res = await authFetch(`${BASE_URL}/turfs/mine`)
+    return res.json()
+}
+
+export const getMyTurf = async (id: string): Promise<Turf> => {
+    const res = await authFetch(`${BASE_URL}/turfs/mine/${id}`)
+    if (!res.ok) notFound()
+    return res.json()
+}

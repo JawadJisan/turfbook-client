@@ -1,4 +1,16 @@
-import { bookings } from "@/lib/dummy-data"
+"use server"
 
-export const getMyBookings = async () => bookings
-export const getOwnerBookings = async () => bookings
+import { authFetch } from "@/lib/core/server"
+import type { Booking } from "@/lib/types"
+
+const BASE_URL = process.env.API_URL || "http://localhost:5000"
+
+export const getMyBookings = async (): Promise<Booking[]> => {
+    const res = await authFetch(`${BASE_URL}/bookings/my`)
+    return res.json()
+}
+
+export const getOwnerBookings = async (): Promise<Booking[]> => {
+    const res = await authFetch(`${BASE_URL}/bookings/owner`)
+    return res.json()
+}

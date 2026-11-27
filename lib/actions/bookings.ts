@@ -1,9 +1,21 @@
 "use server"
 
+import { protectedMutation } from "@/lib/core/server"
 import type { BookingInput } from "@/lib/types"
 
-const demo = async () => ({ message: "Demo only — not saved", url: undefined as string | undefined, insertedId: undefined as string | undefined })
+const BASE_URL = process.env.API_URL || "http://localhost:5000"
 
-export const createBooking = async (_data: BookingInput) => demo()
-export const cancelBooking = async (_id: string) => demo()
-export const setBookingStatus = async (_id: string, _status: string) => demo()
+export const createBooking = async (data: BookingInput) => {
+    const res = await protectedMutation(`${BASE_URL}/bookings`, "POST", data)
+    return res.json()
+}
+
+export const cancelBooking = async (id: string) => {
+    const res = await protectedMutation(`${BASE_URL}/bookings/${id}/cancel`, "PATCH")
+    return res.json()
+}
+
+export const setBookingStatus = async (id: string, status: string) => {
+    const res = await protectedMutation(`${BASE_URL}/bookings/${id}/status`, "PATCH", { status })
+    return res.json()
+}
