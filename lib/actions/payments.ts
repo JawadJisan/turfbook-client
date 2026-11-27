@@ -1,8 +1,17 @@
 "use server"
 
-import { payments } from "@/lib/dummy-data"
+import { protectedMutation } from "@/lib/core/server"
 
-const demo = async () => ({ message: "Demo only — not saved", url: undefined as string | undefined, insertedId: undefined as string | undefined })
+const BASE_URL = process.env.API_URL || "http://localhost:5000"
 
-export const startCheckout = async (_bookingId: string) => demo()
-export const checkoutVerify = async (_sessionId: string) => ({ ...payments[0], message: undefined as string | undefined })
+// Stripe Checkout-এর url ফেরত আসে
+export const startCheckout = async (bookingId: string) => {
+    const res = await protectedMutation(`${BASE_URL}/payments/checkout`, "POST", { bookingId })
+    return res.json()
+}
+
+// Payment হয়েছে কিনা server যাচাই করে database-এ save করে
+export const checkoutVerify = async (sessionId: string) => {
+    const res = await protectedMutation(`${BASE_URL}/payments/checkout-verify`, "POST", { sessionId })
+    return res.json()
+}
