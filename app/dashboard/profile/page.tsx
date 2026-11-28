@@ -1,3 +1,5 @@
+// সব role-এর profile page
+
 import { PageTitle } from "@/components/ui"
 import { requireUser } from "@/lib/core/server"
 import { ProfileForm } from "./profile-form"

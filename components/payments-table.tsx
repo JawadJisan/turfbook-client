@@ -1,3 +1,5 @@
+// player ও admin দুইজনের জন্য একই table; showPlayer দিলে বাড়তি column
+
 import type { Payment } from "@/lib/types"
 import { EmptyState, TableCard } from "./ui"
 

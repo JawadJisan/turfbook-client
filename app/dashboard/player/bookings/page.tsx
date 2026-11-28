@@ -1,3 +1,6 @@
+// নিজের booking; status দেখে Cancel বা Pay Now।
+// action.bind(null, id) = id আগে থেকে বসানো function
+
 import { ActionButton } from "@/components/action-button"
 import { Badge, EmptyState, PageTitle, TableCard } from "@/components/ui"
 import { cancelBooking } from "@/lib/actions/bookings"

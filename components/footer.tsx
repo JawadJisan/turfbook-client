@@ -1,3 +1,5 @@
+// public page-এর নিচের অংশ: logo, quick link, contact, social। কোনো state নেই, তাই server component
+
 import Link from "next/link"
 
 export function Footer() {

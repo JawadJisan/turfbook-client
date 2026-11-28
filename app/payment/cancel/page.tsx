@@ -1,3 +1,5 @@
+// payment বাতিল করলে; database-এ কিছু বদলায় না
+
 import Link from "next/link"
 
 export default function PaymentCancelPage() {

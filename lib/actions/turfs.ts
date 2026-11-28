@@ -1,3 +1,5 @@
+// lib/actions = data বদলানো (POST, PATCH, DELETE)। component থেকে সরাসরি ডাকা যায় (server action)
+
 "use server"
 
 import { protectedMutation } from "@/lib/core/server"

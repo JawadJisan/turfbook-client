@@ -1,3 +1,5 @@
+// owner overview।  filter = বাছাই, reduce = যোগফল
+
 import { PageTitle, StatCard } from "@/components/ui"
 import { getOwnerBookings } from "@/lib/api/bookings"
 import { getMyTurfs } from "@/lib/api/turfs"

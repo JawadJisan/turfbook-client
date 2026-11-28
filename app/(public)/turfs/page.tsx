@@ -1,3 +1,5 @@
+// Browse page। filter URL-এ থাকে, তাই reload বা link share করলেও থাকে
+
 import { TurfCard } from "@/components/turf-card"
 import { EmptyState, PageTitle } from "@/components/ui"
 import { getTurfs } from "@/lib/api/turfs"
@@ -11,6 +13,7 @@ export default async function TurfsPage({ searchParams }: { searchParams: Promis
     const query = new URLSearchParams(params as Record<string, string>)
     const { items, total, page, totalPages } = await getTurfs(query.toString())
 
+    // HELPER: বর্তমান filter রেখে শুধু page নম্বর বদলে link
     const pageHref = (p: number) => {
         const next = new URLSearchParams(query)
         next.set("page", String(p))

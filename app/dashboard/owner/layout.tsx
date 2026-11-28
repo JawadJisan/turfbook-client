@@ -1,3 +1,5 @@
+// এই folder-এর সব page শুধু owner-এর
+
 import { requireRole } from "@/lib/core/server"
 
 export default async function OwnerLayout({ children }: { children: React.ReactNode }) {

@@ -1,3 +1,5 @@
+// [id] = dynamic route। params থেকে id নিই
+
 import { getTurf } from "@/lib/api/turfs"
 import { BookingForm } from "./booking-form"
 

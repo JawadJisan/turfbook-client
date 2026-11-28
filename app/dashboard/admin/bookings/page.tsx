@@ -1,3 +1,5 @@
+// সব booking, শুধু দেখা
+
 import { Badge, EmptyState, PageTitle, TableCard } from "@/components/ui"
 import { getAllBookings } from "@/lib/api/admin"
 

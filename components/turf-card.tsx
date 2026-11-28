@@ -1,3 +1,5 @@
+// list ও home-এর card
+
 import type { Turf } from "@/lib/types"
 import Link from "next/link"
 

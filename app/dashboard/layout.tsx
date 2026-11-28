@@ -1,3 +1,5 @@
+// সব dashboard-এর common layout; login বাধ্যতামূলক
+
 import { Sidebar } from "@/components/sidebar"
 import { requireUser } from "@/lib/core/server"
 

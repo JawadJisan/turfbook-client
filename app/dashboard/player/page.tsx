@@ -1,8 +1,11 @@
+// player overview
+
 import { PageTitle, StatCard } from "@/components/ui"
 import { getMyBookings } from "@/lib/api/bookings"
 
 export default async function PlayerOverview() {
     const bookings = await getMyBookings()
+    // HELPER: নির্দিষ্ট status-এর booking কয়টা
     const count = (status: string) => bookings.filter((b) => b.status === status).length
 
     return (

@@ -1,3 +1,5 @@
+// booking form (client component, কারণ click ও state আছে)
+
 "use client"
 
 import { createBooking } from "@/lib/actions/bookings"
@@ -29,6 +31,7 @@ export function BookingForm({ turfId }: { turfId: string }) {
     // এটা শুধু UI; server-এও verifyPlayer আছে
     if (user.role !== "player") return <div className="card p-5">Only players can book a turf.</div>
 
+    // preventDefault: page reload আটকায়। Object.fromEntries(new FormData): input-এর name থেকে object
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault()
         const data = Object.fromEntries(new FormData(event.currentTarget)) as Record<string, string>

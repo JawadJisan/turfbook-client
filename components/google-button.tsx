@@ -1,3 +1,5 @@
+// Google login button; sign in ও sign up দুই জায়গায়
+
 "use client"
 
 import { signIn } from "@/lib/auth-client"

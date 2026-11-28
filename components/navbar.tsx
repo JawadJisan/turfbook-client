@@ -1,3 +1,5 @@
+// useSession দিয়ে login অবস্থা অনুযায়ী menu
+
 "use client"
 
 import { signOut, useSession } from "@/lib/auth-client"
@@ -20,6 +22,7 @@ export function Navbar() {
     const router = useRouter()
     const [open, setOpen] = useState(false)
 
+    // logout -> toast -> home
     const handleSignOut = async () => {
         await signOut()
         toast.success("Signed out")

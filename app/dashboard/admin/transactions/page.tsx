@@ -1,3 +1,5 @@
+// সব payment ও মোট আয়
+
 import { PaymentsTable } from "@/components/payments-table"
 import { PageTitle } from "@/components/ui"
 import { getAllPayments } from "@/lib/api/admin"

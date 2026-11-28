@@ -1,5 +1,8 @@
+// ছবি আলাদা hosting-এ রাখি; database-এ শুধু URL
+
 // ছবি imgbb-তে upload করে URL ফেরত দেয়। Database-এ শুধু URL রাখি।
 export const uploadImage = async (file: File): Promise<string> => {
+    // file পাঠাতে JSON নয়, FormData লাগে
     const formData = new FormData()
     formData.append("image", file)
 

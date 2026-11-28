@@ -1,3 +1,5 @@
+// বিশেষ file: কোনো page crash করলে
+
 "use client"
 
 export default function ErrorPage({ reset }: { error: Error; reset: () => void }) {

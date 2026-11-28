@@ -1,8 +1,11 @@
+// admin overview: সংখ্যা ও CSS bar chart
+
 import { PageTitle, StatCard } from "@/components/ui"
 import { getAdminStats } from "@/lib/api/admin"
 
 export default async function AdminOverview() {
     const stats = await getAdminStats()
+    // সবচেয়ে বড় মান = ১০০% চওড়া bar
     const max = Math.max(1, ...stats.bySport.map((s) => s.count))
 
     return (

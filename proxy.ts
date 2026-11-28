@@ -4,6 +4,7 @@
 import { getSessionCookie } from "better-auth/cookies"
 import { NextRequest, NextResponse } from "next/server"
 
+// cookie থাকলে যেতে দিই; না থাকলে কোথায় যেতে চেয়েছিল তা redirect-এ রেখে sign-in-এ
 export function proxy(request: NextRequest) {
     if (getSessionCookie(request)) return NextResponse.next()
 
@@ -12,4 +13,5 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(url)
 }
 
+// শুধু এই path গুলোতে proxy চলবে
 export const config = { matcher: ["/dashboard/:path*", "/payment/:path*"] }

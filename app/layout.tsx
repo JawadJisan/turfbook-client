@@ -1,3 +1,5 @@
+// পুরো app-এর বাইরের খোলস। Toaster এখানে একবারই
+
 import type { Metadata } from "next"
 import { Toaster } from "sonner"
 import "./globals.css"

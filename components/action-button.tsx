@@ -1,3 +1,5 @@
+// reusable button: যেকোনো action-এর জন্য loading, confirm, toast
+
 "use client"
 
 // Server action চালানোর button: confirm modal + toast
@@ -22,6 +24,7 @@ export function ActionButton({
     const dialog = useRef<HTMLDialogElement>(null)
     const router = useRouter()
 
+    // আসল কাজ: action চালাও, ফল দেখে toast / redirect / refresh
     const run = async () => {
         setLoading(true)
         const result = await action()

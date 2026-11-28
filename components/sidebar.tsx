@@ -1,3 +1,5 @@
+// dashboard menu; role অনুযায়ী আলাদা
+
 "use client"
 
 import type { CurrentUser, Role } from "@/lib/types"
@@ -6,6 +8,7 @@ import { usePathname } from "next/navigation"
 import { useState } from "react"
 import { Avatar } from "./ui"
 
+// Record<Role, ...> = প্রতিটা role-এর জন্য menu থাকতেই হবে
 // role অনুযায়ী আলাদা menu
 const MENU: Record<Role, { href: string; label: string }[]> = {
     player: [

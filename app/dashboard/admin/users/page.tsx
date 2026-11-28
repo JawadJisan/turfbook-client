@@ -1,3 +1,5 @@
+// user খোঁজা, role বদল, block। নিজের উপর কোনো button নেই
+
 import { ActionButton } from "@/components/action-button"
 import { Avatar, Badge, PageTitle, TableCard } from "@/components/ui"
 import { setUserBlocked, setUserRole } from "@/lib/actions/admin"

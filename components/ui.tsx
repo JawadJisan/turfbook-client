@@ -1,3 +1,5 @@
+// ছোট ছোট UI অংশ: Avatar, Badge, StatCard, EmptyState, PageTitle, TableCard
+
 // ছোট reusable component গুলো
 import type { CurrentUser } from "@/lib/types"
 
@@ -11,6 +13,7 @@ export function Avatar({ user }: { user: Pick<CurrentUser, "name" | "image"> }) 
     )
 }
 
+// status -> রং
 const BADGE: Record<string, string> = {
     pending: "bg-blue-100 text-blue-700",
     confirmed: "bg-indigo-100 text-indigo-700",

@@ -1,9 +1,12 @@
+// Home page (server component): server-এই data এনে HTML বানায়
+
 import { TurfCard } from "@/components/turf-card"
 import { EmptyState } from "@/components/ui"
 import { getTurfs } from "@/lib/api/turfs"
 import { SPORTS } from "@/lib/types"
 import Link from "next/link"
 
+// build-এর সময় নয়, প্রতি request-এ নতুন data
 export const dynamic = "force-dynamic"
 
 const steps = ["Find a turf", "Pick a date & slot", "Owner confirms", "Pay online & play"]

@@ -1,3 +1,5 @@
+// Better Auth-এর মূল setup (server-এ চলে): database, Google, বাড়তি field, security hook, JWT
+
 // Better Auth-এর server configuration (শুধু server-এ চলে)
 import { betterAuth } from "better-auth"
 import { APIError } from "better-auth/api"
@@ -6,6 +8,7 @@ import { nextCookies } from "better-auth/next-js"
 import { jwt } from "better-auth/plugins"
 import { MongoClient } from "mongodb"
 
+// build-এর সময় env না থাকলেও যেন ভাঙে না, তাই fallback
 const client = new MongoClient(process.env.MONGODB_URI || "mongodb://localhost:27017")
 const db = client.db(process.env.DB_NAME || "turfbook")
 
@@ -30,6 +33,7 @@ export const auth = betterAuth({
         },
     },
 
+    // database-এ লেখার ঠিক আগে চলে
     // ⚠️ নিরাপত্তা: role-এ input: true, তাই যে কেউ request বানিয়ে role: "admin" পাঠাতে পারে।
     // তাই server-এ আটকাতে হবে।
     databaseHooks: {
@@ -51,6 +55,7 @@ export const auth = betterAuth({
         },
     },
 
+    // plugin = বাড়তি ক্ষমতা। jwt: token ও public key।  nextCookies: server action থেকে cookie বসানো
     plugins: [
         // Express server-এর জন্য JWT বানায়, আর /api/auth/jwks-এ public key দেয়
         jwt({

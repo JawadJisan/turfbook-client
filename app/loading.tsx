@@ -1,3 +1,5 @@
+// বিশেষ file: data আসা পর্যন্ত spinner
+
 export default function Loading() {
     return (
         <div className="grid min-h-60 place-items-center" role="status">

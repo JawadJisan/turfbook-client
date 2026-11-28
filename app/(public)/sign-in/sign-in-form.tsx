@@ -1,3 +1,5 @@
+// email/password ও Google login
+
 "use client"
 
 import { GoogleButton } from "@/components/google-button"
@@ -9,6 +11,7 @@ import { toast } from "sonner"
 
 export function SignInForm() {
     const redirect = useSearchParams().get("redirect")
+    // startsWith("//") বাদ: নাহলে কেউ link দিয়ে অন্য site-এ পাঠাতে পারত
     // শুধু নিজের site-এর path-এ ফেরত পাঠাই (অন্য site-এ নয়)
     const callbackURL = redirect?.startsWith("/") && !redirect.startsWith("//") ? redirect : "/dashboard"
     const [loading, setLoading] = useState(false)

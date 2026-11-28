@@ -1,3 +1,5 @@
+// role দেখে সঠিক dashboard-এ পাঠায়
+
 import { requireUser } from "@/lib/core/server"
 import { redirect } from "next/navigation"
 

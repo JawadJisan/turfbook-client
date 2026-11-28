@@ -1,3 +1,5 @@
+// Next.js-এর বিশেষ file: 404 হলে
+
 import Link from "next/link"
 
 export default function NotFound() {

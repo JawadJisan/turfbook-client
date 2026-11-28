@@ -1,5 +1,8 @@
+// সব data-র আকার (TypeScript type) এক জায়গায়। প্রথমে এটা পড়লে বাকি code সহজ লাগে।
+
 export type Role = "player" | "owner" | "admin"
 
+// server-এর তালিকার সাথে মিল থাকতে হবে
 export const SPORTS = ["Football", "Cricket", "Badminton", "Basketball"]
 export const SLOTS = ["06:00 - 07:30", "08:00 - 09:30", "16:00 - 17:30", "18:00 - 19:30", "20:00 - 21:30"]
 

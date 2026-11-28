@@ -1,3 +1,5 @@
+// (public) = route group: URL-এ আসে না, শুধু layout ভাগ করার জন্য
+
 import { Footer } from "@/components/footer"
 import { Navbar } from "@/components/navbar"
 

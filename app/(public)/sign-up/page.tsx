@@ -1,3 +1,5 @@
+// sign up: password যাচাই -> ছবি upload -> signUp.email
+
 "use client"
 
 import { GoogleButton } from "@/components/google-button"
@@ -7,6 +9,7 @@ import Link from "next/link"
 import { useState } from "react"
 import { toast } from "sonner"
 
+// HELPER: /[A-Z]/ = অন্তত একটা বড় হাতের,  /[a-z]/ = ছোট হাতের। ঠিক থাকলে খালি string
 // কমপক্ষে ৬ অক্ষর, একটা বড় হাতের ও একটা ছোট হাতের অক্ষর
 const passwordError = (password: string) => {
     if (password.length < 6) return "Password must be at least 6 characters"

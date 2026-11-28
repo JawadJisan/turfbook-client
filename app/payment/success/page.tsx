@@ -1,3 +1,5 @@
+// Stripe থেকে এখানে ফেরে; URL-এর session_id দিয়ে server যাচাই করে
+
 import { checkoutVerify } from "@/lib/actions/payments"
 import { requireRole } from "@/lib/core/server"
 import Link from "next/link"

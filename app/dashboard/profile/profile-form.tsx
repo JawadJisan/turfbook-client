@@ -1,3 +1,5 @@
+// নাম, phone, ছবি update। role পাঠানোই হয় না
+
 "use client"
 
 import { updateUser } from "@/lib/auth-client"
@@ -10,6 +12,7 @@ export function ProfileForm({ name, email, phone, role }: { name: string; email:
     const [loading, setLoading] = useState(false)
     const router = useRouter()
 
+    // নতুন ছবি দিলে তবেই upload
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault()
         const data = new FormData(event.currentTarget)
