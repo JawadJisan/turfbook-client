@@ -1,8 +1,20 @@
 import { TurfCard } from "@/components/turf-card"
 import { EmptyState, PageTitle } from "@/components/ui"
-import { getTurfs } from "@/lib/api/turfs"
 import { SPORTS } from "@/lib/types"
 import Link from "next/link"
+
+// ========== DUMMY শুরু ==========
+// Module 2: Turf list (আগে lib/api/turfs.ts-এ আসল getTurfs লিখুন)
+// Class-এ: শুরু থেকে শেষ পর্যন্ত মুছে দিন, তারপর উপরে এই import দিন:
+//   import { getTurfs } from "@/lib/api/turfs"
+import { turfs } from "@/lib/dummy-data"
+
+const getTurfs = async (query = "") => {
+    const sport = new URLSearchParams(query).get("sport")
+    const items = turfs.filter((t) => t.status === "approved" && (!sport || t.sport === sport))
+    return { items, total: items.length, page: 1, totalPages: 1 }
+}
+// ========== DUMMY শেষ ==========
 
 type Params = { search?: string; sport?: string; sort?: string; page?: string }
 

@@ -1,12 +1,19 @@
 "use client"
 
 // Add এবং Edit — দুটোতেই একই form
-import { createTurf, updateTurf } from "@/lib/actions/turfs"
+import { updateTurf } from "@/lib/actions/turfs"
 import { uploadImage } from "@/lib/imgbb"
-import { SPORTS, type Turf } from "@/lib/types"
+import { SPORTS, type Turf, type TurfInput } from "@/lib/types"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { toast } from "sonner"
+
+// ========== DUMMY শুরু ==========
+// Module 3: Add turf (আগে lib/actions/turfs.ts-এ আসল createTurf লিখুন)
+// Class-এ: শুরু থেকে শেষ পর্যন্ত মুছে দিন, তারপর উপরে এই import দিন:
+//   import { createTurf } from "@/lib/actions/turfs"
+const createTurf = async (_data: TurfInput) => ({ message: "Demo only — not saved" })
+// ========== DUMMY শেষ ==========
 
 export function TurfForm({ turf }: { turf?: Turf }) {
     const [loading, setLoading] = useState(false)

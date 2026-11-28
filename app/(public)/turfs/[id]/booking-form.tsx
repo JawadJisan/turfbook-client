@@ -1,12 +1,21 @@
 "use client"
 
-import { createBooking } from "@/lib/actions/bookings"
 import { useSession } from "@/lib/auth-client"
-import { SLOTS, type CurrentUser } from "@/lib/types"
+import { SLOTS, type BookingInput, type CurrentUser } from "@/lib/types"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { useState } from "react"
 import { toast } from "sonner"
+
+// ========== DUMMY শুরু ==========
+// Module 4: Booking request (আগে lib/actions/bookings.ts-এ আসল createBooking লিখুন)
+// Class-এ: শুরু থেকে শেষ পর্যন্ত মুছে দিন, তারপর উপরে এই import দিন:
+//   import { createBooking } from "@/lib/actions/bookings"
+const createBooking = async (_data: BookingInput) => ({
+    message: "Demo only — not saved",
+    insertedId: undefined as string | undefined,
+})
+// ========== DUMMY শেষ ==========
 
 export function BookingForm({ turfId }: { turfId: string }) {
     const { data: session, isPending } = useSession()

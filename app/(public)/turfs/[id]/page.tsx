@@ -1,5 +1,14 @@
-import { getTurf } from "@/lib/api/turfs"
 import { BookingForm } from "./booking-form"
+
+// ========== DUMMY শুরু ==========
+// Module 2: Turf details (আগে lib/api/turfs.ts-এ আসল getTurf লিখুন)
+// Class-এ: শুরু থেকে শেষ পর্যন্ত মুছে দিন, তারপর উপরে এই import দিন:
+//   import { getTurf } from "@/lib/api/turfs"
+import { turfs } from "@/lib/dummy-data"
+import { notFound } from "next/navigation"
+
+const getTurf = async (id: string) => turfs.find((t) => t._id === id) ?? notFound()
+// ========== DUMMY শেষ ==========
 
 export default async function TurfDetailsPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params
